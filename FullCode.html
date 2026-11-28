@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Disaster Preparedness And Emergency Shelter Guide</title>
+    <style>
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color:  rgb(21, 21, 61);
+            color: #111827;
+            line-height: 1.6;
+        }
+
+        /* Header Section */
+        header {
+            background-color: rgb(23, 23, 65); 
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 5px solid  seagreen; 
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            color:white;
+            font-size: 1rem;
+        }
+
+        /* 
+           2. LIVE FLOOD ALERT TICKER
+            */
+        .alert-banner {
+            background-color: rgb(214, 250, 132);
+            color: rgb(106, 34, 34);\
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            font-weight: bold;
+            border-bottom: 2px solid #991b1b;
+        }
+
+        .alert-badge {
+            background-color: rgb(203, 150, 15) /* High-contrast yellow badge */
+            color: #111827;
+            padding: 12px 18px;
+            white-space: nowrap;
+            z-index: 2;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            padding: 12px 0;
+        }
+
+        .ticker-move {
+            display: inline-block;
+            white-space: nowrap;
+            animation: ticker 28s linear infinite;
+        }
+
+        .ticker-move:hover {
+            animation-play-state: paused; /* Pauses when user hovers to read */
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* 
+           3. MAIN LAYOUT & GRID CONTAINERS
+        */
+        .container {
+            max-width: 1150px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: rgb(211, 239, 211);
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e5e7eb;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #111827;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        /* 
+           4. EMERGENCY HELPLINE CARDS
+            */
+        .helpline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+        }
+
+        .helpline-card {
+            background-color: #fef2f2;
+            border: 2px solid #032e14;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .helpline-card h3 {
+            font-size: 1.1rem;
+            color: rgb(45, 45, 106)
+            margin-bottom: 8px;
+        }
+
+        .helpline-number {
+            display: inline-block;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color:white;
+            background-color: steelblue;
+            padding: 6px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-top: 5px;
+        }
+
+        .helpline-number:hover {
+            background-color: #991b1b;
+        }
+
+        /* 
+           5. SHELTER DIRECTORY & FILTER BUTTONS
+            */
+        .filter-buttons {
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 10px 16px;
+            border: 2px solid #111827;
+            background-color: #ffffff;
+            color: #111827;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: #111827;
+            color: #ffffff;
+        }
+
+        .shelter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .shelter-card {
+            border: 2px solid rgb(202, 202, 241);
+            border-radius: 8px;
+            padding: 18px;
+            background-color: #cee3f8;
+        }
+
+        .shelter-type {
+            display: inline-block;
+            background-color: #2563eb;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .shelter-card h3 {
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .shelter-info {
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+        }
+
+        .map-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 12px;
+            background-color: #111827;
+            color: #fef08a;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        .map-link:hover {
+            background-color: #374151;
+        }
+
+        /* 
+           6. INTERACTIVE GO-BAG CHECKLIST
+            */
+        .progress-container {
+            background-color: #e5e7eb;
+            border-radius: 8px;
+            height: 24px;
+            width: 100%;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background-color: #16a34a; /* High-contrast green */
+            height: 100%;
+            width: 0%;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+            line-height: 24px;
+            transition: width 0.3s ease;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 1.05rem;
+            cursor: pointer;
+        }
+
+        .checklist-item:hover {
+            background-color: #f3f4f6;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .checked-text {
+            text-decoration: line-through;
+            color: #6b7280;
+        }
+
+        .reset-btn {
+            margin-top: 15px;
+            padding: 10px 16px;
+            background-color: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .reset-btn:hover {
+            background-color: #991b1b;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111827;
+            color: #d1d5db;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!--
+         HEADER SECTION
+          -->
+    <header>
+        <h1>City Disaster Preparedness And Emergency Shelter Guide</h1>
+        <p>Official High-Contrast Citizen Portal for Shelters, Live Flood Alerts & Emergency Helplines</p>
+    </header>
+
+    <!-- 
+         LIVE EMERGENCY FLOOD ALERT TICKER
+         -->
+    <div class="alert-banner" role="alert">
+        <div class="alert-badge">⚠ LIVE FLOOD ALERT</div>
+        <div class="ticker-wrap">
+            <div class="ticker-move">
+                🔴 WARNING: River water level at 206.4m (Danger Mark: 205.3m) &nbsp;&nbsp;|&nbsp;&nbsp; 
+                🟠 EVACUATION ADVISORY: Residents in Low-Lying Wards 4, 7 & Riverbank Colony must move to designated shelters immediately &nbsp;&nbsp;|&nbsp;&nbsp; 
+                🟢 FOOD & WATER: Emergency relief packets available at Central Indoor Stadium & Govt High School Sector 12.
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!--
+             SECTION 1: EMERGENCY HELPLINE DIRECTORY
+              -->
+        <section id="helplines">
+            <h2>📞 Official Emergency Helpline Directory</h2>
+            <p style="margin-bottom: 15px;">Tap any number below on mobile devices to dial immediately.</p>
+            
+            <div class="helpline-grid">
+                <div class="helpline-card">
+                    <h3>National Disaster Response Force (NDRF)</h3>
+                    <p>Search, Rescue & Evacuation</p>
+                    <a href="tel:01124363260" class="helpline-number">011-24363260</a>
+                </div>
+
+                <div class="helpline-card">
+                    <h3>Fire & Rescue Services</h3>
+                    <p>Fire, Collapse & Trapped Citizens</p>
+                    <a href="tel:101" class="helpline-number">101</a>
+                </div>
+
+                <div class="helpline-card">
+                    <h3>City Flood Control Room</h3>
+                    <p>24x7 Waterlogging & Dam Alerts</p>
+                    <a href="tel:1070" class="helpline-number">1070</a>
+                </div>
+
+                <div class="helpline-card">
+                    <h3>National Emergency Response</h3>
+                    <p>Unified Police, Fire & Medical</p>
+                    <a href="tel:112" class="helpline-number">112</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+             SECTION 2: EMERGENCY RELIEF SHELTER DIRECTORY-->
+        <section id="shelters">
+            <h2>🏢 Emergency Relief Shelter Directory</h2>
+            <p style="margin-bottom: 15px;">Filter shelters by building type to find capacity, food distribution status, and GPS coordinates.</p>
+
+            <!-- Filter Buttons -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterShelters('all', this)">All Shelters</button>
+                <button class="filter-btn" onclick="filterShelters('Community Hall', this)">Community Halls</button>
+                <button class="filter-btn" onclick="filterShelters('Government School', this)">Government Schools</button>
+                <button class="filter-btn" onclick="filterShelters('Indoor Stadium', this)">Indoor Stadiums</button>
+            </div>
+
+            <!-- Shelter Cards Container (Populated via JavaScript) -->
+            <div class="shelter-grid" id="shelterList"></div>
+        </section>
+
+        <!----
+             SECTION 3: FAMILY EMERGENCY GO-BAG CHECKLIST-->
+        <section id="checklist">
+            <h2>🎒 Family Emergency Go-Bag Checklist</h2>
+            <p style="margin-bottom: 15px;">Check off items as you pack your emergency kit. Your progress saves automatically in your browser.</p>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar">0% Ready</div>
+            </div>
+
+            <!-- Checklist Items -->
+            <div id="checklistItems">
+                <label class="checklist-item">
+                    <input type="checkbox" onchange="updateChecklist()">
+                    <span><strong>Drinking Water:</strong> Minimum 3-day supply (3 liters per person per day)</span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" onchange="updateChecklist()">
+                    <span><strong>Non-Perishable Food:</strong> Dry fruits, energy bars, biscuits, and ready-to-eat packets</span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" onchange="updateChecklist()">
+                    <span><strong>Flashlight:</strong> High-beam LED torch with extra batteries</span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" onchange="updateChecklist()">
+                    <span><strong>Battery-Powered Radio:</strong> For official emergency broadcasts during power/internet blackouts</span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" onchange="updateChecklist()">
+                    <span><strong>First Aid Kit:</strong> Bandages, antiseptic, pain relievers, ORS packets & regular prescriptions</span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox" onchange="updateChecklist()">
+                    <span><strong>Important Documents in Waterproof Pouch:</strong> ID cards, medical records, emergency contacts & cash</span>
+                </label>
+            </div>
+
+            <button class="reset-btn" onclick="resetChecklist()">Reset Checklist</button>
+        </section>
+
+    </div>
+
+    
+      <!--FOOTER SECTION -->
+    
+    <footer>
+        <p>City Disaster Management & Emergency Preparedness Portal | Stay Safe, Stay Informed</p>
+    </footer>
+
+    
+    <script>
+        // 1. DATA FOR EMERGENCY SHELTERS
+        const shelters = [
+            {
+                name: "Netaji Subhash Indoor Stadium",
+                type: "Indoor Stadium",
+                capacity: "1,200 People (850 Available)",
+                foodPoint: "Yes - 24x7 Community Kitchen Active",
+                coords: "28.6139° N, 77.2090° E",
+                mapUrl: "https://www.google.com/maps?q=28.6139,77.2090"
+            },
+            {
+                name: "Government Senior Secondary School, Sector 12",
+                type: "Government School",
+                capacity: "600 People (410 Available)",
+                foodPoint: "Yes - Dry Rations & Drinking Water",
+                coords: "28.6280° N, 77.2185° E",
+                mapUrl: "https://www.google.com/maps?q=28.6280,77.2185"
+            },
+            {
+                name: "Shanti Nagar Municipal Community Hall",
+                type: "Community Hall",
+                capacity: "350 People (220 Available)",
+                foodPoint: "Yes - Bottled Water & Medical Aid",
+                coords: "28.6050° N, 77.2310° E",
+                mapUrl: "https://www.google.com/maps?q=28.6050,77.2310"
+            },
+            {
+                name: "Rajiv Gandhi Indoor Sports Complex",
+                type: "Indoor Stadium",
+                capacity: "1,500 People (1,100 Available)",
+                foodPoint: "Yes - Main Relief Distribution Hub",
+                coords: "28.6410° N, 77.1950° E",
+                mapUrl: "https://www.google.com/maps?q=28.6410,77.1950"
+            },
+            {
+                name: "Government Model High School, North Zone",
+                type: "Government School",
+                capacity: "500 People (390 Available)",
+                foodPoint: "Yes - Drinking Water & First Aid",
+                coords: "28.6520° N, 77.2100° E",
+                mapUrl: "https://www.google.com/maps?q=28.6520,77.2100"
+            },
+            {
+                name: "Green Park Civic Community Hall",
+                type: "Community Hall",
+                capacity: "300 People (180 Available)",
+                foodPoint: "Yes - Emergency Food Packets",
+                coords: "28.5590° N, 77.2060° E",
+                mapUrl: "https://www.google.com/maps?q=28.5590,77.2060"
+            }
+        ];
+
+        // 2. FUNCTION TO DISPLAY SHELTERS ON THE PAGE
+        function displayShelters(filterType) {
+            const shelterContainer = document.getElementById("shelterList");
+            shelterContainer.innerHTML = ""; // Clear current cards
+
+            const filtered = filterType === "all" 
+                ? shelters 
+                : shelters.filter(shelter => shelter.type === filterType);
+
+            filtered.forEach(shelter => {
+                const card = `
+                    <div class="shelter-card">
+                        <span class="shelter-type">${shelter.type}</span>
+                        <h3>${shelter.name}</h3>
+                        <p class="shelter-info"><strong>Capacity:</strong> ${shelter.capacity}</p>
+                        <p class="shelter-info"><strong>Food & Relief:</strong> ${shelter.foodPoint}</p>
+                        <p class="shelter-info"><strong>Coordinates:</strong> ${shelter.coords}</p>
+                        <a href="${shelter.mapUrl}" target="_blank" class="map-link">📍 Open Map Coordinates</a>
+                    </div>
+                `;
+                shelterContainer.innerHTML += card;
+            });
+        }
+
+        // 3. FUNCTION TO HANDLE FILTER BUTTON CLICKS
+        function filterShelters(type, clickedButton) {
+            // Remove 'active' class from all buttons
+            const buttons = document.querySelectorAll(".filter-btn");
+            buttons.forEach(btn => btn.classList.remove("active"));
+
+            // Add 'active' class to clicked button
+            clickedButton.classList.add("active");
+
+            // Render filtered shelters
+            displayShelters(type);
+        }
+
+        // 4. FUNCTION TO UPDATE CHECKLIST PROGRESS & SAVE TO LOCALSTORAGE
+        function updateChecklist() {
+            const checkboxes = document.querySelectorAll("#checklistItems input[type='checkbox']");
+            const total = checkboxes.length;
+            let checkedCount = 0;
+            let savedStates = [];
+
+            checkboxes.forEach((box) => {
+                const textSpan = box.nextElementSibling;
+                if (box.checked) {
+                    checkedCount++;
+                    textSpan.classList.add("checked-text");
+                    savedStates.push(true);
+                } else {
+                    textSpan.classList.remove("checked-text");
+                    savedStates.push(false);
+                }
+            });
+
+            // Calculate percentage
+            const percentage = Math.round((checkedCount / total) * 100);
+            const progressBar = document.getElementById("progressBar");
+            progressBar.style.width = percentage + "%";
+            progressBar.innerText = percentage + "% Ready";
+
+    
+            localStorage.setItem("goBagChecklist", JSON.stringify(savedStates));
+        }
+
+        // 5. LOAD SAVED CHECKLIST ON PAGE LOAD
+        function loadSavedChecklist() {
+            const saved = JSON.parse(localStorage.getItem("goBagChecklist"));
+            if (saved) {
+                const checkboxes = document.querySelectorAll("#checklistItems input[type='checkbox']");
+                checkboxes.forEach((box, index) => {
+                    box.checked = saved[index];
+                });
+            }
+            updateChecklist();
+        }
+
+        // 6. RESET CHECKLIST
+        function resetChecklist() {
+            const checkboxes = document.querySelectorAll("#checklistItems input[type='checkbox']");
+            checkboxes.forEach(box => box.checked = false);
+            updateChecklist();
+        }
+
+        // INITIALIZE PAGE WHEN OPENED
+        displayShelters("all");
+        loadSavedChecklist();
+    </script>
+
+</body>
+</html>
